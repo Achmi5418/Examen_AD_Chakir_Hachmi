@@ -1,17 +1,20 @@
 package cesur.dam.g1;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import cesur.dam.g1.models.ClienteJson;
+import cesur.dam.g1.services.FicherosService;
+
+import java.util.List;
+
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+        // H1
+        FicherosService ficherosService = new FicherosService();
+        List<ClienteJson> clientes = ficherosService.leerClientes("clientes.json");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+        System.out.println("Número de clientes: " + clientes.size());
+
+        for (int i = 0; i < clientes.size(); i++) {
+            System.out.println(clientes.get(i).nombre());
         }
     }
 }
